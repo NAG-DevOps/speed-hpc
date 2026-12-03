@@ -38,7 +38,7 @@ Versions:
 * Exit the salloc session
 
 #### Execution
-* Go to the `cavity` directory and run the script: `sbatch --mem=10Gb -pps --constraint=el9 openfoam-multinode.sh`
+* Go to the `cavity` directory and run the script: `sbatch --mem=10Gb -pps openfoam-multinode.sh`
 
 ### OpenFoam 14
 
