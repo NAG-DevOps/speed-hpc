@@ -5,7 +5,7 @@
 #SBATCH --ntasks-per-node=4
 #SBATCH --cpus-per-task=1
 #SBATCH --hint=nomultithread
-#SBATCH --mem=4G
+#SBATCH --mem=10Gb
 #SBATCH --output=openfoam14-single-%j.out
 
 set CASE_DIR = /speed-scratch/$USER/OpenFOAM-test/single-node/cavity
