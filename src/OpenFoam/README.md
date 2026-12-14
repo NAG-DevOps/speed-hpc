@@ -54,4 +54,7 @@ cd /speed-scratch/$USER/OpenFOAM-test/single-node
 * Copy `decomposeParDict` from this folder into `cavity/system/`
 
 #### Execution
-* Go to the `cavity` directory and run the script: `sbatch -p pt openfoam14-single-node.sh`
+* From the `cavity` directory, run the script: 
+```shell
+sbatch -p pt openfoam14-single-node.sh
+```
