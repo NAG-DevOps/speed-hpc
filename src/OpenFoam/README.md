@@ -42,7 +42,7 @@ module load OpenFOAM/14-20261008
 sbatch --mem=10Gb -p ps openfoam-multinode.sh
 ```
 
-### OpenFoam 14
+### OpenFoam 14, single node, multiple CPUs
 
 #### Single node, multiple CPUs
 * Folder creation: `mkdir -p /speed-scratch/$USER/OpenFOAM-test/single-node`
