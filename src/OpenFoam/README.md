@@ -37,7 +37,10 @@ module load OpenFOAM/14-20261008
 * Exit the salloc session
 
 #### Execution
-* From the `cavity` directory, run the script: `sbatch --mem=10Gb -p ps openfoam-multinode.sh`
+* From the `cavity` directory, run the script: 
+```shell
+sbatch --mem=10Gb -p ps openfoam-multinode.sh
+```
 
 ### OpenFoam 14
 
