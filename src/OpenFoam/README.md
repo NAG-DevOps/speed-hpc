@@ -8,7 +8,7 @@ OpenFOAM is a free, open-source C++ toolbox used mainly for computational fluid 
 
 - 2306
 ```bash
-    module load OpenFOAM/v2306/default
+module load OpenFOAM/v2306/default
 ```
 - 11.0
 ```bash
