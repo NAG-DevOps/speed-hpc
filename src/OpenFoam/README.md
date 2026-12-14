@@ -1,6 +1,6 @@
 # OpenFOAM
 
-Free, open-source C++ software toolbox used mainly for computational fluid dynamics (CFD) and continuum mechanics simulations.
+OpenFOAM is a free, open-source C++ toolbox used mainly for computational fluid dynamics (CFD) and continuum mechanics simulations.
 
 [OpenFoam Website](https://www.openfoam.com/)
 
