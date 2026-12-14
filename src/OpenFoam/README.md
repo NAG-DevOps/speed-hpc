@@ -4,7 +4,7 @@ OpenFOAM is a free, open-source C++ toolbox used mainly for computational fluid 
 
 [OpenFoam Website](https://www.openfoam.com/)
 
-## Modules required to load OpenFoam
+## Available versions
 
 Versions: 
 - 2306
