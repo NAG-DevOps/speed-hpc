@@ -51,7 +51,7 @@ mkdir -p /speed-scratch/$USER/OpenFOAM-test/single-node
 cd /speed-scratch/$USER/OpenFOAM-test/single-node
 ```
 * Copy the cavity tutorial: `cp -r /encs/pkg/EasyBuild/root/software/OpenFOAM/14-foss-2026.1-20261008/OpenFOAM-14/tutorials/incompressibleFluid/cavity .`
-* Copy file from this page `decomposeParDict` to `cavity/system` folder
+* Copy `decomposeParDict` from this folder into `cavity/system/`
 
 #### Execution
 * Go to the `cavity` directory and run the script: `sbatch -p pt openfoam14-single-node.sh`
