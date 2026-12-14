@@ -20,7 +20,7 @@ module load OpenFOAM/12.0/default
 ```
 - 14
 ```bash
-  module load GCC/15.2.0
+module load GCC/15.2.0
   module load OpenMPI/5.0.10
 module load OpenFOAM/14-20261008
 ```
