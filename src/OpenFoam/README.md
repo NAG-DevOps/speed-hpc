@@ -44,7 +44,7 @@ sbatch --mem=10Gb -p ps openfoam-multinode.sh
 
 ### OpenFoam 14
 
-#### Multi-cpu, single node
+#### Single node, multiple CPUs
 * Folder creation: `mkdir -p /speed-scratch/$USER/OpenFOAM-test/single-node`
 * Go to the folder: `cd /speed-scratch/carlos/OpenFOAM-test/single-node`
 * Copy data from Tutorials: `cp -r /encs/pkg/EasyBuild/root/software/OpenFOAM/14-foss-2026.1-20261008/OpenFOAM-14/tutorials/incompressibleFluid/cavity .`
