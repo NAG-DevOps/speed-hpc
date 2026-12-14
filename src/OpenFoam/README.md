@@ -26,7 +26,7 @@ module load OpenFOAM/14-20261008
 ```
 
 ## Examples
-### OpenFoam v2306
+### OpenFOAM v2306
 
 #### Preparation
 * Go to your speed-scratch directory: `cd /speed-scratch/$USER`
