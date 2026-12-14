@@ -30,7 +30,7 @@ module load OpenFOAM/12.0/default
 
 #### Preparation
 * Go to your speed-scratch directory: `cd /speed-scratch/$USER`
-* Open a salloc session
+* Start an interactive session with `salloc --mem=5G`
 * Load OpenFoam module: `module load OpenFOAM/v2306/default`
 * Copy the cavity example to your speed-scratch space: `cp -r $FOAM_TUTORIALS/incompressible/icoFoam/cavity/cavity/ .`
 * Modify cavity/system/decomposeParDict: Remove coeffs section and modify the following: numberOfSubdomains 10; method scotch;
