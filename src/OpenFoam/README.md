@@ -16,7 +16,7 @@ module load OpenFOAM/11.0/default
 ```
 - 12.0
 ```bash
-    module load OpenFOAM/12.0/default
+module load OpenFOAM/12.0/default
 ```
 - 14
 ```bash
