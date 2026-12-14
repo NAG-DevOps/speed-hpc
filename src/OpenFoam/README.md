@@ -39,7 +39,7 @@ module load OpenFOAM/14-20261008
 #### Execution
 * From the `cavity` directory, run the script: 
 ```shell
-sbatch -p pt openfoam-multinode.sh
+sbatch --mem=10Gb -p ps --constraint=el9 openfoam-multinode.sh
 ```
 
 ### OpenFoam 14, single node, multiple CPUs
