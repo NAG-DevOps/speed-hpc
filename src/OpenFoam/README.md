@@ -25,7 +25,7 @@ module load OpenMPI/5.0.10
 module load OpenFOAM/14-20261008
 ```
 
-## Instructions to run examples 
+## Examples
 ### OpenFoam v2306
 
 #### Preparation
