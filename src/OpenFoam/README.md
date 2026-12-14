@@ -42,7 +42,7 @@ module load OpenFOAM/14-20261008
 sbatch --mem=10Gb -p ps --constraint=el9 openfoam-multinode.sh
 ```
 
-### OpenFoam 14, single node, multiple CPUs
+### OpenFOAM 14, single node, multiple CPUs
 
 #### Preparation
 * Create a folder and go to it: 
