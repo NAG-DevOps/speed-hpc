@@ -194,7 +194,9 @@ For CUDA to compile properly for the GPU partition, edit your \texttt{Makefile} 
 
 These examples represent more comprehensive research-like jobs
 for computer vision and other tasks with longer runtime (subject to the number of epochs and other parameters).
-They derive from the actual research works of students and their theses and require the use of CUDA and GPUs.
+They derive from the actual research works of students and their theses and are typically run on GPUs
+(CPU-only execution is also supported). TensorFlow is installed with bundled CUDA libraries via
+\texttt{tensorflow[and-cuda]}, so no separate CUDA module is needed.
 These examples are available as ``native'' jobs on Speed and as Singularity containers.
 
 \noindent Examples include:
@@ -205,32 +207,29 @@ A computer-vision-based person re-identification
 (e.g., motion capture-based tracking for stage performance) part of the OpenISS
 project by Haotao Lai~\cite{lai-haotao-mcthesis19} using TensorFlow and Keras.
 The script is available here:
-\href{https://github.com/NAG-DevOps/speed-hpc/blob/master/src/openiss-reid-speed.sh}{openiss-reid-speed.sh}.
+\href{https://github.com/NAG-DevOps/speed-hpc/blob/master/src/openiss/openiss-reid-speed.sh}{openiss-reid-speed.sh}.
 The fork of the original repo~\cite{openiss-reid-tfk} adjusted to run on Speed is available here:
 \href{https://github.com/NAG-DevOps/openiss-reid-tfk}{openiss-reid-tfk}.
 Detailed instructions on how to run it on Speed are in the README:
-\url{https://github.com/NAG-DevOps/speed-hpc/tree/master/src#openiss-reid-tfk}
+\url{https://github.com/NAG-DevOps/speed-hpc/tree/master/src/openiss#openiss-reid-tfk}
 
 \paragraph{OpenISS and YOLOv3}
 \label{sect:openiss-yolov3}
 
-The related code using YOLOv3 framework is in the
+The related code using the YOLOv3 framework is in
 the fork of the original repo~\cite{openiss-yolov3} adjusted
-to to run on Speed is available here: \href{https://github.com/NAG-DevOps/openiss-yolov3}{openiss-yolov3}.\\
+to run on Speed: \href{https://github.com/NAG-DevOps/openiss-yolov3}{openiss-yolov3}.\\
 
 \noindent Example job scripts can run on both CPUs and GPUs, as well as interactively using TensorFlow:
 
 \begin{itemize}
 	\item Interactive mode:
-  \href{https://github.com/NAG-DevOps/speed-hpc/blob/master/src/openiss-yolo-interactive.sh}
+  \href{https://github.com/NAG-DevOps/speed-hpc/blob/master/src/openiss/openiss-yolo-interactive.sh}
   {openiss-yolo-interactive.sh}
-	\item CPU-based job:
-  \href{https://github.com/NAG-DevOps/speed-hpc/blob/master/src/openiss-yolo-cpu.sh}
-  {openiss-yolo-cpu.sh}
-	\item GPU-based job:
-  \href{https://github.com/NAG-DevOps/speed-hpc/blob/master/src/openiss-yolo-gpu.sh}
-  {openiss-yolo-gpu.sh}
+	\item Non-interactive batch job (CPU or GPU):
+  \href{https://github.com/NAG-DevOps/speed-hpc/blob/master/src/openiss/openiss-yolo-speed.sh}
+  {openiss-yolo-speed.sh}
 \end{itemize}
 
-\noindent Detailed instructions on how to run these on Speed are in the README: 
-\url{https://github.com/NAG-DevOps/speed-hpc/tree/master/src#openiss-yolov3}
+\noindent Detailed instructions on how to run these on Speed are in the README:
+\url{https://github.com/NAG-DevOps/speed-hpc/tree/master/src/openiss#openiss-yolov3}

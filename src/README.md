@@ -16,15 +16,6 @@ run certcain things.
   - [efficientdet](#efficientdet)
   - [Diviner Tools](#diviner-tools)
   - [OpenFOAM - Multinode](#openfoam---multinode)
-  - [OpenISS-yolov3](#openiss-yolov3)
-    - [Prerequisites](#prerequisites)
-    - [Configuration and execution](#configuration-and-execution)
-      - [Run Non-interactive Script](#run-non-interactive-script)
-      - [Run Interactive Script](#run-interactive-script)
-    - [Performance comparison](#performance-comparison)
-  - [OpenISS Person Re-Identification Baseline](#openiss-person-re-identification-baseline)
-    - [Prerequisites](#prerequisites-1)
-    - [Configuration and execution](#configuration-and-execution-1)
 <!-- TOC end -->
 
 <!-- TOC --><a id="sample-jobs"></a>
@@ -52,17 +43,26 @@ This directory contains a range of job script examples. Some are basic, while ot
   - `hec-ras.sh` -- Job script example for Hydrologic Engineering Center's River Analysis System.
   - `lambdal-singularity.sh` -- Uses Singularity container to run LambdaLabs software stack on GPU node. Based on this github repo [Lambda Stack Dockerfiles](https://github.com/NAG-DevOps/lambda-stack-dockerfiles).
   - `msfp-speed-job.sh` -- MAC Spoofer analysis script (see more detailes [here](https://dx.doi.org/10.1145/2641483.2641540) and [here](https://dx.doi.org/10.1007/978-3-319-17040-4_11))
-  - `openfoam-multinode.sh` -- Runs OpenFOAM’s icoFoam solver across multiple CPU nodes.
-  - `openiss-reid-speed.sh` -- OpenISS for person re-identification. See more [here](https://github.com/NAG-DevOps/speed-hpc/tree/master/src#openiss-reid-tfk).
-  - `openiss-yolo-speed.sh`, and `openiss-yolo-interactive.sh` -- OpenISS + YOLO demos; more [here](https://github.com/NAG-DevOps/speed-hpc/tree/master/src#openiss-yolov3).
   - `pytorch-multinode-multigpu.sh` -- Using Pytorch with Python virtual environment to run on multiple GPUs and nodes.
 
-  - [`gpaw/`](gpaw/) -- Example job scripts for GPAW simulations.
-  - [`jupyter/`](jupyter/) -- Hands-on examples for launching JupyterLab using Conda.
-  - [`llm-examples/`](llm-examples/) -- Examples for running Large Language Models (LLMs) such as LLaMA or BERT.
-  - [`pytorch-multicpu/`](pytorch-multicpu/) -- Using Pytorch with Python virtual environment to run on CPUs.
-  - [`single-job-multi-mig/`](single-job-multi-mig/) -- Demonstrates how to run a single job using multiple MIGs (Multi-Instance GPU).
-  
+- Subdirectory Examples (see each folder's README for details):
+  - [`checkpointing/`](checkpointing/) -- Checkpointing examples for resumable jobs.
+  - [`Fenics/`](Fenics/) -- FEniCS/DOLFINx example scripts.
+  - [`gpaw/`](gpaw/) -- GPAW simulation job scripts.
+  - [`jupyter/`](jupyter/) -- JupyterLab launch/setup examples (Conda, pyenv, Singularity).
+  - [`llm-examples/`](llm-examples/) -- Large Language Model examples (BERT, Ollama).
+  - [`matlab/`](matlab/) -- MATLAB batch job example.
+  - [`mount-speed-scratch/`](mount-speed-scratch/) -- Scripts to mount Speed scratch on macOS/Windows.
+  - [`OpenFoam/`](OpenFoam/) -- OpenFOAM job scripts (single-node and multinode). See [OpenFoam/README.md](OpenFoam/README.md).
+  - [`openiss/`](openiss/) -- OpenISS case studies (Person Re-Identification and YOLOv3). See [openiss/README.md](openiss/README.md).
+  - [`openmpi/`](openmpi/) -- OpenMPI examples (hello world, send/recv, broadcast, custom types, client/server).
+  - [`paraview/`](paraview/) -- ParaView launch scripts.
+  - [`poppler/`](poppler/) -- PDF rendering example using Poppler/pdf2image.
+  - [`pytorch-multicpu/`](pytorch-multicpu/) -- PyTorch multicore CPU example.
+  - [`single-job-multi-mig/`](single-job-multi-mig/) -- Run a single job across multiple MIG GPU instances.
+  - [`tensorflow-conda/`](tensorflow-conda/) -- TensorFlow + Conda example.
+  - [`vscode/`](vscode/) -- Run VS Code locally or as a web-based session on Speed.
+
 <!-- TOC --><a id="creating-environments"></a>
 # Creating Virtual Environments
 
@@ -315,138 +315,3 @@ pip install git+https://github.com/cocodataset/cocoapi.git#subdirectory=PythonAP
 [Diviner Tools](https://github.com/d-chante/diviner-tools) is a custom library for pre-processing Diviner RDR LVL1 Channel 7 data by [Chantelle Dubois](https://github.com/d-chante).
 
 - [Speed-related scripts](https://github.com/d-chante/diviner-tools/tree/development/jobs/speed)
-
-<!-- TOC --><a id="openiss-yolov3"></a>
-## OpenISS-yolov3
-
-This is a case study example on image classification, for more details please visit [OpenISS keras-yolo3](https://github.com/NAG-DevOps/openiss-yolov3).
-
-<!-- TOC --><a id="prerequisites-openiss-yolov3"></a>
-### Prerequisites
-- **Images and Videos**
-   
-   Images and videos can be from any source, but a sample video and images are provided in `video` and `image` folders in the [OpenISS-YOLOv3 Github repository](https://github.com/NAG-DevOps/openiss-yolov3).
-
-- **YOLOv3 Weights**
-  
-   The YOLOv3 weights can be downloaded from [YOLO website](http://pjreddie.com/darknet/yolo/). However the script provided includes a command to `wget` the weights from the link above.
-
-- **Environment Setup**
-  
-   To set up the virtual development environment, refer to section 2.11 of the Speed manual [Creating Virtual Environments](https://nag-devops.github.io/speed-hpc/#anaconda) for detailed information.
-
-<!-- TOC --><a id="configuration-and-execution-openiss-yolov3"></a>
-### Configuration and execution
-- Log into SPEED and navigate to your `speed-scratch` directory:
-   ```
-   ssh $USER@speed.encs.concordia.ca
-   cd /speed-scratch/$USER/
-   ```
-
-   **Note**: To see a live video in an interactive session, enable X11 forwarding. Linux can run X11, however, to run X server on:
-	- Windows: use MobaXterm or Putty
-	- MacOS: use XQuarz with its xterm
-
-   For more information refer to [How to Launch X11 applications](https://www.concordia.ca/ginacody/aits/support/faq/xserver.html)
-
-- Clone the [OpenISS-YOLOv3 Github repository](https://github.com/NAG-DevOps/openiss-yolov3)
-   ```
-   git clone --depth=1 https://github.com/NAG-DevOps/openiss-yolov3.git
-   cd /speed-scratch/$USER/openiss-yolov3
-   ```
-
-<!-- TOC --><a id="run-non-interactive-openiss-yolov3"></a>
-#### Run Non-interactive Script 
-   - Download and run `openiss-yolo-speed.sh` script from [Speed-HPC Github repository](https://github.com/NAG-DevOps/speed-hpc/tree/master/src).
-   ```
-   sbatch ./openiss-yolo-speed.sh
-   ```
-The script performs the following:
-   - Configures job resources and paths for Conda environments.
-   - Creates, or activates the Conda environment, and installs required packages if necessary.
-   - Downloads YOLOv3 weights.
-   - Converts the Darknet YOLO model to Keras format.      
-   - Runs YOLO inference on a sample video.
-   - Deactivates the Conda environment and exits.
-
-<!-- TOC --><a id="run-interactive-openiss-yolov3"></a>
-#### Run Interactive Script
-   *Note* To run interactive job we need to use `ssh -X`
-   - Request resources with `salloc` command
-   ```
-   salloc --x11=first --mem=60G -n 32 --gpus=1 -p pt
-   ```
-   - Download and run `openiss-yolo-interactive.sh` script from [Speed-HPC Github repository](https://github.com/NAG-DevOps/speed-hpc/tree/master/src). You need to add permission access to the project files.
-   ```
-   chmod u+x *.sh
-   ./openiss-yolo-interactive.sh
-   ```
-
-   - A pop up window will show a classifed live video. 
-
-The script does the following:
-   - Prepare and create Conda environment based on `environment.yml`
-   - Download YOLOv3 Weights
-   - Convert the Darknet YOLO model into a Keras model using `convert.py`
-   - Run YOLO inference on a sample video in an intaractive mode
-
-For Tiny YOLOv3, it can be run in the same way, but you will need to specify model path and anchor path with `--model model_file` and `--anchors anchor_file`.
-
-<!-- TOC --><a id="performance-comparison-openiss-yolov3"></a>
-### Performance comparison
-
-Time is in minutes, run Yolo with different hardware configurations GPU types V100 and Tesla P6. Please note that there is an issue to run Yolo project on more than one GPU in case of tesla P6. The project uses keras.utils library calling `multi_gpu_model()` function, which cause hardware faluts and force to restart the server. GPU name for V100 is gpu32, and for P6 is gpu16, you can find that in scripts shell.
-|   1GPU-P6     |    1GPU-V100  |    2GPU-V100  |    32CPU       |
-| --------------|-------------- |-------------- |----------------|
-|    22.45      |   17.15       |   23.33       |     60.42      |
-|    22.15      |   17.54       |   23.08       |     60.18      |
-|    22.18      |   17.18       |   23.13       |     60.47      |
-
-<!-- TOC --><a id="openiss-reid-tfk"></a>
-## OpenISS Person Re-Identification Baseline
-
-The following are the steps required to run the *OpenISS Person Re-Identification Baseline* Project (https://github.com/NAG-DevOps/openiss-reid-tfk) on the *Speed* cluster. This implementatoin is based on tensorflow and keras
-
-<!-- TOC --><a id="prerequisites-openiss-reid"></a>
-### Prerequisites
-- **Dataset**
-   
-   Using the Market1501 dataset which consist of 
-   - Train images: 12,936
-   - Query images: 3,368
-   - Gallery images: 15,913
-
-   Running for 10 epochs as an example, the results for different Speed configurations were:
-   - Using GPU: 29 minute
-   - Using CPUs (32 cores): 6 hours and 49 minute
-
-- **Environment Setup**
-   The environment setup instructions are located in `environment.yml` (https://github.com/NAG-DevOps/openiss-reid-tfk). Ensure all dependencies are correctly installed.
-
-<!-- TOC --><a id="configuration-and-execution"></a>
-### Configuration and execution
-
-- Log into Speed and navigate to your speed-scratch directory:
-      
-      ssh $USER@speed.encs.concordia.ca
-      cd /speed-scratch/$USER/
-
-- Clone the GitHub repo from https://github.com/NAG-DevOps/openiss-reid-tfk
-
-- Download the dataset: Navigate to the `datasets/` directory, make the script executable, and run `get_dataset_market1501.sh`:
-
-      chmod u+x *.sh && ./get_dataset_market1501.sh
-
-- Download `openiss-reid-speed.sh` execution script from this repository.
-
-- In `reid.py` set the number of epochs (`g_epochs=120` by default)
-
-- In `environment.yml` comment/uncomment the TensorFlow section depending on whether you are running on CPU or GPU. GPU is enabled by default.
-
-- In `openiss-reid-speed.sh` comment/uncomment the resource allocation lines for either CPU or GPU, depending on the target node (GPU is default). Ensure that only one type (CPU or GPU) is requested.
-
-- Submit the job:
-
-   For CPU nodes: `sbatch ./openiss-reid-speed.sh`
-
-   For GPU nodes: `sbatch -p pg ./openiss-reid-speed.sh`
