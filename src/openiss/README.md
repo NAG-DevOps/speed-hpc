@@ -2,7 +2,7 @@
 
 This folder contains example scripts to run **OpenISS** case studies on the SPEED HPC cluster at Concordia University.
 
-<!-- TOC --><a name="openiss-reid-tfk"></a>
+<!-- TOC --><a id="openiss-reid-tfk"></a>
 ## OpenISS Person Re-Identification
 Case study on re-identifying persons using deep learning.
 
