@@ -11,11 +11,13 @@ set ENV_PATH = $ENV_DIR/$ENV_NAME
 mkdir -p $ENV_DIR/tmp
 mkdir -p $ENV_DIR/pkgs
 mkdir -p $ENV_DIR/cache
+mkdir -p $ENV_DIR/keras
 
 setenv TMP $ENV_DIR/tmp
 setenv TMPDIR $ENV_DIR/tmp
 setenv CONDA_PKGS_DIRS $ENV_DIR/pkgs
 setenv PIP_CACHE_DIR $ENV_DIR/cache
+setenv KERAS_HOME $ENV_DIR/keras
 
 # Check if the environment already exists
 if ( -d "$ENV_PATH" ) then
@@ -27,9 +29,14 @@ if ( -d "$ENV_PATH" ) then
         exit 1
     endif
 else
-	echo "Creating Conda environment $ENV_NAME at $ENV_PATH..."
+    echo "Creating Conda environment $ENV_NAME at $ENV_PATH..."
     echo "======================================================================"
-    conda env create -f environment.yml -p $ENV_PATH |& tee conda-create.log
+    conda env create -f environment.yml -p $ENV_PATH >& conda-create.log
+    if ($status != 0) then
+        cat conda-create.log
+        echo "Error: Failed to create Conda environment."
+        exit 1
+    endif
 
     echo "Activating Conda environment $ENV_NAME..."
     echo "======================================================================"
@@ -50,8 +57,6 @@ else
     echo "YOLOv3 weights already exist. Skipping download..."
     echo "=================================================="
 endif
-
-sleep 30
 
 # Convert the Darknet YOLO model to a Keras model
 if (! -e model_data/yolo.h5 || -z model_data/yolo.h5) then
