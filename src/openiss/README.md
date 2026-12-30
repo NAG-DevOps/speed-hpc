@@ -36,7 +36,7 @@ cd /speed-scratch/$USER/
 chmod u+x *.sh && ./get_dataset_market1501.sh
 ```
 
-- Download `openiss-reid-speed.sh` execution script from [this repository](https://github.com/NAG-DevOps/speed-hpc/tree/master/src/openiss)
+- Download `openiss-reid-speed.sh` from [this repository](https://github.com/NAG-DevOps/speed-hpc/tree/master/src/openiss) and place it in the repo directory
 
 - Adjust the files as needed
   - In `reid.py` set the number of epochs (`g_epochs=120` by default)
@@ -45,9 +45,9 @@ chmod u+x *.sh && ./get_dataset_market1501.sh
 
 - Submit the job:
 
-    For GPU nodes: `sbatch -p pg ./openiss-reid-speed.sh`
+    For GPU nodes: `sbatch -p pg openiss-reid-speed.sh`
     
-    For CPU nodes: `sbatch ./openiss-reid-speed.sh`
+    For CPU nodes: `sbatch openiss-reid-speed.sh`
 
 <!-- TOC --><a name="performance-openiss-reid"></a>
 ### Performance
@@ -96,10 +96,10 @@ cd /speed-scratch/$USER/
 <!-- TOC --><a id="run-non-interactive-openiss-yolov3"></a>
 #### Run Non-interactive Script 
 
-- Download and run `openiss-yolo-speed.sh` execution script from [this repository](https://github.com/NAG-DevOps/speed-hpc/tree/master/src/openiss)
+- Download `openiss-yolo-speed.sh` from [this repository](https://github.com/NAG-DevOps/speed-hpc/tree/master/src/openiss), place it in the repo directory, and submit:
 
 ```shell
-sbatch ./openiss-yolo-speed.sh
+sbatch openiss-yolo-speed.sh
 ```
 
 The script performs the following:
@@ -120,9 +120,9 @@ The script performs the following:
 salloc --mem=8G -n 1 --cpus-per-task=8 --gpus=1 --x11=first
 ```
 
-- Download and run `openiss-yolo-interactive.sh` execution script from [this repository](https://github.com/NAG-DevOps/speed-hpc/tree/master/src/openiss)
+- Download `openiss-yolo-interactive.sh` from [this repository](https://github.com/NAG-DevOps/speed-hpc/tree/master/src/openiss), then run it from the repo directory:
 ```shell
-./openiss-yolo-interactive.sh
+tcsh ./openiss-yolo-interactive.sh
 ```
 
 - A pop up window will show a classifed live video. 

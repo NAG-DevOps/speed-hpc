@@ -8,7 +8,9 @@ set ENV_NAME = yolo-env
 set ENV_DIR = /speed-scratch/$USER/envs
 set ENV_PATH = $ENV_DIR/$ENV_NAME
 
-mkdir -p $ENV_DIR/{tmp,pkgs,cache}
+mkdir -p $ENV_DIR/tmp
+mkdir -p $ENV_DIR/pkgs
+mkdir -p $ENV_DIR/cache
 
 setenv TMP $ENV_DIR/tmp
 setenv TMPDIR $ENV_DIR/tmp

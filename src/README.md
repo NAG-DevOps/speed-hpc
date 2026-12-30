@@ -40,14 +40,14 @@ This directory contains a range of job script examples. Some are basic, while ot
 - Research & Advanced Examples:
   - `efficientdet.sh` -- Runs EfficientDet model using a Conda environment.
   - `gurobi-with-python.sh` -- Uses Gurobi with a Python virtual environment.
+  - `hec-ras.sh` -- Job script example for Hydrologic Engineering Center's River Analysis System.
   - `lambdal-singularity.sh` -- Uses Singularity container to run LambdaLabs software stack on GPU node. Based on this github repo [Lambda Stack Dockerfiles](https://github.com/NAG-DevOps/lambda-stack-dockerfiles).
   - `msfp-speed-job.sh` -- MAC Spoofer analysis script (see more detailes [here](https://dx.doi.org/10.1145/2641483.2641540) and [here](https://dx.doi.org/10.1007/978-3-319-17040-4_11))
   - `openfoam-multinode.sh` -- Runs OpenFOAM’s icoFoam solver across multiple CPU nodes.
-  - `openiss-reid-speed.sh` -- OpenISS for person re-identification. See more [here](https://github.com/NAG-DevOps/speed-hpc/tree/master/src#openiss-reid-tfk).
-  - `openiss-yolo-speed.sh`, and `openiss-yolo-interactive.sh` -- OpenISS + YOLO demos; more [here](https://github.com/NAG-DevOps/speed-hpc/tree/master/src#openiss-yolov3).
+  - [`openiss/`](openiss/) -- OpenISS case studies (Person Re-Identification and YOLOv3). See [openiss/README.md](openiss/README.md) for setup and job scripts.
   - `pytorch-multinode-multigpu.sh` -- Using Pytorch with Python virtual environment to run on multiple GPUs and nodes.
 
-  - [`gpaw/`](gpaw/) -- Example job scrits for GPAW simulaptions.
+  - [`gpaw/`](gpaw/) -- Example job scripts for GPAW simulations.
   - [`jupyter/`](jupyter/) -- Hands-on examples for launching JupyterLab using Conda.
   - [`llm-examples/`](llm-examples/) -- Examples for running Large Language Models (LLMs) such as LLaMA or BERT.
   - [`pytorch-multicpu/`](pytorch-multicpu/) -- Using Pytorch with Python virtual environment to run on CPUs.
@@ -168,7 +168,47 @@ The following documentation is specific to **Speed**.
   ```bash
   deactivate
   ```
-
+<!-- TOC --><a id="UV"></a>
+### UV
+- **Preparation before installation**
+   Open an interactive session (salloc) and set the environment variables
+   ```bash
+   setenv UV_INSTALL_DIR /speed-scratch/$USER/software/uv/bin
+   setenv UV_PYTHON_INSTALL_DIR /speed-scratch/$USER/software/uv/python
+   setenv UV_CACHE_DIR /speed-scratch/$USER/.uv-cache
+   setenv PATH ${UV_INSTALL_DIR}:$PATH
+   ```
+- **Installation**
+   ```bash
+   wget https://astral.sh/uv/install.sh
+   chmod +x install.sh
+   ./install.sh
+   ```
+- **Create UV environment and activate it**
+   ```bash
+   uv venv /speed-scratch/$USER/<env_name> --python 3.12
+   # if no name is specified, it will create a .venv directory in the current directory
+   source /speed-scratch/$USER/<env_name>/bin/activate.csh
+   ```
+- **Install required packages**
+   ```bash
+   uv pip install <package_name>
+   # example: uv pip install "tensorflow[and-cuda]"
+   # example: uv pip install urllib3==1.26.6
+   ```
+- **Deactivate the environment**
+  ```bash
+  deactivate
+  ```
+- **Notes**
+   - When creating the environment --python X.XX will install that Python version into the environment
+   - If you want to use an existent python version in the modules list instead of installing the version with -- python X.XX use the following command
+      ```bash
+      module load python/3.12.0/default
+      uv venv /speed-scratch/$USER/<env_name> --python `which python`
+      ```
+   - `uv python list` will show the python versions installed and those available to install
+   
 <!-- TOC --><a id="environment-variables"></a>
 ## Environment Variables
 These variables control where temporary files are stored. This helps prevent exceeding disk quotas in your home directory.
@@ -188,6 +228,13 @@ Set these variables in your shell before installing packages or running jobs, es
   ```bash
   setenv CONDA_PKGS_DIRS /speed-scratch/$USER/pkgs
   ```
+- **For UV packages**
+   ```bash
+   setenv UV_INSTALL_DIR /speed-scratch/$USER/software/uv/bin
+   setenv UV_PYTHON_INSTALL_DIR /speed-scratch/$USER/software/uv/python
+   setenv UV_CACHE_DIR /speed-scratch/$USER/.uv-cache
+   setenv PATH ${UV_INSTALL_DIR}:$PATH
+   ```
 - **For Hugging Face** (if using Transformers or Datasets)
   ```bash
   setenv HF_HOME /speed-scratch/$USER/huggingface
@@ -258,17 +305,3 @@ pip install git+https://github.com/cocodataset/cocoapi.git#subdirectory=PythonAP
 [Diviner Tools](https://github.com/d-chante/diviner-tools) is a custom library for pre-processing Diviner RDR LVL1 Channel 7 data by [Chantelle Dubois](https://github.com/d-chante).
 
 - [Speed-related scripts](https://github.com/d-chante/diviner-tools/tree/development/jobs/speed)
-
-<!-- TOC --><a id="openfoam-multinode"></a>
-## OpenFOAM - Multinode
-
-This example is taken from OpenFOAM tutorials section: `$FOAM_TUTORIALS/incompressible/icoFoam/cavity/cavity`
-1. Go to your speed-scratch directory: `cd /speed-scratch/$USER`
-2. open a salloc session
-3. Load OpenFoam module: `module load OpenFOAM/v2306/default`
-4. Copy the cavity example to your speed-scratch space: `cp -r $FOAM_TUTORIALS/incompressible/icoFoam/cavity/cavity/ .`
-5. Modify cavity/system/decomposeParDict: 
-   Remove coeffs section and modify the following:
-         numberOfSubdomains  10;
-         method  scotch;
-6. Exit the salloc session, go to the cavity directory and run the script: `sbatch --mem=10Gb -pps --constraint=el9 openfoam-multinode.sh`
