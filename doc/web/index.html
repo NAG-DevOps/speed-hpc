@@ -2438,9 +2438,9 @@ containers.
 <!-- l. 201 --><p class='noindent'><span class='paragraphHead' id='openiss-and-reid'><span class='titlemark'><span class='cmbx-10'>2.16.4.1   </span></span> <a id='x1-510002.16.4.1'></a><span class='cmbx-10'>OpenISS and REID</span></span>
 A computer-vision-based person re-identification (e.g., motion capture-based tracking for stage
 performance) part of the OpenISS project by Haotao Lai <span class='cite'>[<a href='#Xlai-haotao-mcthesis19'>12</a>]</span> using TensorFlow and Keras. The script
-is available here: <a href='https://github.com/NAG-DevOps/speed-hpc/blob/master/src/openiss-reid-speed.sh'>openiss-reid-speed.sh</a>. The fork of the original repo <span class='cite'>[<a href='#Xopeniss-reid-tfk'>14</a>]</span> adjusted to run on Speed is
+is available here: <a href='https://github.com/NAG-DevOps/speed-hpc/blob/master/src/openiss/openiss-reid-speed.sh'>openiss-reid-speed.sh</a>. The fork of the original repo <span class='cite'>[<a href='#Xopeniss-reid-tfk'>14</a>]</span> adjusted to run on Speed is
 available here: <a href='https://github.com/NAG-DevOps/openiss-reid-tfk'>openiss-reid-tfk</a>. Detailed instructions on how to run it on Speed are in the README:
-<a class='url' href='https://github.com/NAG-DevOps/speed-hpc/tree/master/src#openiss-reid-tfk'><span class='cmtt-10'>https://github.com/NAG-DevOps/speed-hpc/tree/master/src#openiss-reid-tfk</span></a>
+<a class='url' href='https://github.com/NAG-DevOps/speed-hpc/tree/master/src/openiss#openiss-reid-tfk'><span class='cmtt-10'>https://github.com/NAG-DevOps/speed-hpc/tree/master/src/openiss#openiss-reid-tfk</span></a>
 </p>
 <!-- l. 214 --><p class='noindent'><span class='paragraphHead' id='openiss-and-yolov'><span class='titlemark'><span class='cmbx-10'>2.16.4.2   </span></span> <a id='x1-520002.16.4.2'></a><span class='cmbx-10'>OpenISS and YOLOv3</span></span>
 The related code using YOLOv3 framework is in the the fork of the original repo <span class='cite'>[<a href='#Xopeniss-yolov3'>13</a>]</span> adjusted to to
@@ -2451,13 +2451,11 @@ run on Speed is available here: <a href='https://github.com/NAG-DevOps/openiss-y
 
                                                                                
      <ul class='itemize1'>
-     <li class='itemize'>Interactive mode: <a href='https://github.com/NAG-DevOps/speed-hpc/blob/master/src/openiss-yolo-interactive.sh'>openiss-yolo-interactive.sh</a>
+     <li class='itemize'>Interactive mode: <a href='https://github.com/NAG-DevOps/speed-hpc/blob/master/src/openiss/openiss-yolo-interactive.sh'>openiss-yolo-interactive.sh</a>
      </li>
-     <li class='itemize'>CPU-based job: <a href='https://github.com/NAG-DevOps/speed-hpc/blob/master/src/openiss-yolo-cpu.sh'>openiss-yolo-cpu.sh</a>
-     </li>
-     <li class='itemize'>GPU-based job: <a href='https://github.com/NAG-DevOps/speed-hpc/blob/master/src/openiss-yolo-gpu.sh'>openiss-yolo-gpu.sh</a></li></ul>
+     <li class='itemize'>Non-interactive batch job (CPU or GPU): <a href='https://github.com/NAG-DevOps/speed-hpc/blob/master/src/openiss/openiss-yolo-speed.sh'>openiss-yolo-speed.sh</a></li></ul>
 <!-- l. 235 --><p class='noindent'>Detailed instructions on how to run these on Speed are in the README:
-<a class='url' href='https://github.com/NAG-DevOps/speed-hpc/tree/master/src#openiss-yolov3'><span class='cmtt-10'>https://github.com/NAG-DevOps/speed-hpc/tree/master/src#openiss-yolov3</span></a>
+<a class='url' href='https://github.com/NAG-DevOps/speed-hpc/tree/master/src/openiss#openiss-yolov3'><span class='cmtt-10'>https://github.com/NAG-DevOps/speed-hpc/tree/master/src/openiss#openiss-yolov3</span></a>
 </p><!-- l. 3 --><p class='noindent'>
 </p>
 <h4 class='subsectionHead' id='singularity-containers'><span class='titlemark'>2.17   </span> <a id='x1-530002.17'></a>Singularity Containers</h4>
