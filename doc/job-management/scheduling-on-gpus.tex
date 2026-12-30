@@ -194,7 +194,9 @@ For CUDA to compile properly for the GPU partition, edit your \texttt{Makefile} 
 
 These examples represent more comprehensive research-like jobs
 for computer vision and other tasks with longer runtime (subject to the number of epochs and other parameters).
-They derive from the actual research works of students and their theses and require the use of CUDA and GPUs.
+They derive from the actual research works of students and their theses and are typically run on GPUs
+(CPU-only execution is also supported). TensorFlow is installed with bundled CUDA libraries via
+\texttt{tensorflow[and-cuda]}, so no separate CUDA module is needed.
 These examples are available as ``native'' jobs on Speed and as Singularity containers.
 
 \noindent Examples include:
@@ -214,9 +216,9 @@ Detailed instructions on how to run it on Speed are in the README:
 \paragraph{OpenISS and YOLOv3}
 \label{sect:openiss-yolov3}
 
-The related code using YOLOv3 framework is in the
+The related code using the YOLOv3 framework is in
 the fork of the original repo~\cite{openiss-yolov3} adjusted
-to to run on Speed is available here: \href{https://github.com/NAG-DevOps/openiss-yolov3}{openiss-yolov3}.\\
+to run on Speed: \href{https://github.com/NAG-DevOps/openiss-yolov3}{openiss-yolov3}.\\
 
 \noindent Example job scripts can run on both CPUs and GPUs, as well as interactively using TensorFlow:
 
