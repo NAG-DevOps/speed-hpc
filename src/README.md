@@ -43,16 +43,26 @@ This directory contains a range of job script examples. Some are basic, while ot
   - `hec-ras.sh` -- Job script example for Hydrologic Engineering Center's River Analysis System.
   - `lambdal-singularity.sh` -- Uses Singularity container to run LambdaLabs software stack on GPU node. Based on this github repo [Lambda Stack Dockerfiles](https://github.com/NAG-DevOps/lambda-stack-dockerfiles).
   - `msfp-speed-job.sh` -- MAC Spoofer analysis script (see more detailes [here](https://dx.doi.org/10.1145/2641483.2641540) and [here](https://dx.doi.org/10.1007/978-3-319-17040-4_11))
-  - `openfoam-multinode.sh` -- Runs OpenFOAM’s icoFoam solver across multiple CPU nodes.
-  - [`openiss/`](openiss/) -- OpenISS case studies (Person Re-Identification and YOLOv3). See [openiss/README.md](openiss/README.md) for setup and job scripts.
   - `pytorch-multinode-multigpu.sh` -- Using Pytorch with Python virtual environment to run on multiple GPUs and nodes.
 
-  - [`gpaw/`](gpaw/) -- Example job scripts for GPAW simulations.
-  - [`jupyter/`](jupyter/) -- Hands-on examples for launching JupyterLab using Conda.
-  - [`llm-examples/`](llm-examples/) -- Examples for running Large Language Models (LLMs) such as LLaMA or BERT.
-  - [`pytorch-multicpu/`](pytorch-multicpu/) -- Using Pytorch with Python virtual environment to run on CPUs.
-  - [`single-job-multi-mig/`](single-job-multi-mig/) -- Demonstrates how to run a single job using multiple MIGs (Multi-Instance GPU).
-  
+- Subdirectory Examples (see each folder's README for details):
+  - [`checkpointing/`](checkpointing/) -- Checkpointing examples for resumable jobs.
+  - [`Fenics/`](Fenics/) -- FEniCS/DOLFINx example scripts.
+  - [`gpaw/`](gpaw/) -- GPAW simulation job scripts.
+  - [`jupyter/`](jupyter/) -- JupyterLab launch/setup examples (Conda, pyenv, Singularity).
+  - [`llm-examples/`](llm-examples/) -- Large Language Model examples (BERT, Ollama).
+  - [`matlab/`](matlab/) -- MATLAB batch job example.
+  - [`mount-speed-scratch/`](mount-speed-scratch/) -- Scripts to mount Speed scratch on macOS/Windows.
+  - [`OpenFoam/`](OpenFoam/) -- OpenFOAM job scripts (single-node and multinode). See [OpenFoam/README.md](OpenFoam/README.md).
+  - [`openiss/`](openiss/) -- OpenISS case studies (Person Re-Identification and YOLOv3). See [openiss/README.md](openiss/README.md).
+  - [`openmpi/`](openmpi/) -- OpenMPI examples (hello world, send/recv, broadcast, custom types, client/server).
+  - [`paraview/`](paraview/) -- ParaView launch scripts.
+  - [`poppler/`](poppler/) -- PDF rendering example using Poppler/pdf2image.
+  - [`pytorch-multicpu/`](pytorch-multicpu/) -- PyTorch multicore CPU example.
+  - [`single-job-multi-mig/`](single-job-multi-mig/) -- Run a single job across multiple MIG GPU instances.
+  - [`tensorflow-conda/`](tensorflow-conda/) -- TensorFlow + Conda example.
+  - [`vscode/`](vscode/) -- Run VS Code locally or as a web-based session on Speed.
+
 <!-- TOC --><a id="creating-environments"></a>
 # Creating Virtual Environments
 
